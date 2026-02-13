@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FiShoppingCart, FiStar, FiPackage, FiTruck, FiShield, FiArrowLeft, FiPlus, FiMinus, FiHeart } from 'react-icons/fi';
 import { toast } from 'react-toastify';
-import { useCart } from '../../context/CartContext';
-import api from '../../utils/api';
+import { useCart } from '../context/CartContext';
+import api from '../utils/api';
 
 const ProductDetail = () => {
     const { id } = useParams();

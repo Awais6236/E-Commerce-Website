@@ -1,7 +1,7 @@
 ﻿import { Link, useNavigate } from 'react-router-dom';
 import { FiTrash2, FiShoppingBag, FiArrowRight } from 'react-icons/fi';
 import { FaCcVisa, FaCcMastercard, FaUniversity, FaMobileAlt } from 'react-icons/fa';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../context/CartContext';
 
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, getCartTotal, clearCart } = useCart();

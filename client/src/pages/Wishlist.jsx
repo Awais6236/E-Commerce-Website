@@ -2,8 +2,8 @@
 import { FiHeart, FiShoppingCart, FiTrash2, FiSearch } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import api from '../../utils/api';
-import { useCart } from '../../context/CartContext';
+import api from '../utils/api';
+import { useCart } from '../context/CartContext';
 
 const Wishlist = () => {
     const [wishlist, setWishlist] = useState([]);

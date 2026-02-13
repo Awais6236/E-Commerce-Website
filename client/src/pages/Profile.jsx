@@ -1,8 +1,8 @@
 ﻿import { useState, useEffect, useRef } from 'react';
 import { FiUser, FiMail, FiPhone, FiMapPin, FiEdit2, FiSave, FiX, FiCamera } from 'react-icons/fi';
 import { toast } from 'react-toastify';
-import { useAuth } from '../../context/AuthContext';
-import api from '../../utils/api';
+import { useAuth } from '../context/AuthContext';
+import api from '../utils/api';
 
 const Profile = () => {
     const { user, login } = useAuth();

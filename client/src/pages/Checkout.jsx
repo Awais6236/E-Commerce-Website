@@ -2,9 +2,9 @@
 import { useNavigate } from 'react-router-dom';
 import { FiShoppingBag, FiMapPin, FiCreditCard, FiCheckCircle, FiArrowLeft, FiTruck, FiUser, FiMail, FiPhone, FiLock, FiSmartphone, FiTag, FiX } from 'react-icons/fi';
 import { toast } from 'react-toastify';
-import api from '../../utils/api';
-import { useCart } from '../../context/CartContext';
-import { useTheme } from '../../context/ThemeContext';
+import api from '../utils/api';
+import { useCart } from '../context/CartContext';
+import { useTheme } from '../context/ThemeContext';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 

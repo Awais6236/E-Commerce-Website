@@ -1,9 +1,9 @@
 ﻿import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiShoppingCart, FiUser, FiLogOut, FiGrid, FiMoon, FiSun, FiSmartphone, FiHeart, FiPackage, FiMenu, FiX } from 'react-icons/fi';
-import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext';
-import { useTheme } from '../../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
+import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
     const { user, logout, isAdmin } = useAuth();

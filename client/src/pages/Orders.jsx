@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import { FiPackage, FiCalendar, FiTruck, FiCheckCircle, FiClock, FiShoppingBag, FiArrowRight, FiMapPin, FiInfo, FiExternalLink } from 'react-icons/fi';
 import { toast } from 'react-toastify';
-import api from '../../utils/api';
+import api from '../utils/api';
 
 const Orders = () => {
     const [orders, setOrders] = useState([]);

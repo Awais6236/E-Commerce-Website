@@ -1,7 +1,7 @@
 ﻿import { useState, useEffect } from 'react';
 import { FiSearch, FiFilter, FiMenu, FiX } from 'react-icons/fi';
-import ProductCard from '../../components/ProductCard/ProductCard';
-import api from '../../utils/api';
+import ProductCard from '../components/ProductCard';
+import api from '../utils/api';
 
 const Products = () => {
     const [products, setProducts] = useState([]);

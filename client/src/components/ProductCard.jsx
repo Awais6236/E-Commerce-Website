@@ -1,7 +1,7 @@
 ﻿import { Link } from 'react-router-dom';
 import { FiShoppingCart, FiStar } from 'react-icons/fi';
 import { useState } from 'react';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../context/CartContext';
 import { toast } from 'react-toastify';
 
 const ProductCard = ({ product }) => {

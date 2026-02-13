@@ -1,8 +1,8 @@
 ﻿import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowRight, FiTrendingUp, FiPackage, FiZap } from 'react-icons/fi';
-import ProductCard from '../../components/ProductCard/ProductCard';
-import api from '../../utils/api';
+import ProductCard from '../components/ProductCard';
+import api from '../utils/api';
 
 const Home = () => {
     const [featuredProducts, setFeaturedProducts] = useState([]);

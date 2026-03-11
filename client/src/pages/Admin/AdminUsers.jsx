@@ -34,10 +34,11 @@ const AdminUsers = () => {
         }
     };
 
-    const handleToggleAdmin = async (userId, currentIsAdmin) => {
+    const handleToggleAdmin = async (userId, currentRole) => {
         try {
-            await api.put(`/users/${userId}/role`, { isAdmin: !currentIsAdmin });
-            toast.success('User role updated');
+            const newRole = currentRole === 'admin' ? 'user' : 'admin';
+            await api.put(`/users/${userId}/role`, { role: newRole });
+            toast.success(`User role updated to ${newRole}`);
             fetchUsers();
         } catch (error) {
             toast.error('Operation failed');
@@ -112,8 +113,8 @@ const AdminUsers = () => {
                                                 </div>
                                             </td>
                                             <td className="px-8 py-6">
-                                                <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${user.isAdmin ? 'bg-purple-100 text-purple-600' : 'bg-blue-100 text-blue-600'}`}>
-                                                    <FiShield size={12} /> {user.isAdmin ? 'Admin' : 'User'}
+                                                <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${(user.role === 'admin' || user.isAdmin) ? 'bg-purple-100 text-purple-600' : 'bg-blue-100 text-blue-600'}`}>
+                                                    <FiShield size={12} /> {user.role === 'admin' || user.isAdmin ? 'Admin' : 'User'}
                                                 </span>
                                             </td>
                                             <td className="px-8 py-6 text-sm text-gray-500 dark:text-gray-400 font-medium whitespace-nowrap">
@@ -127,9 +128,9 @@ const AdminUsers = () => {
                                             <td className="px-8 py-6 text-right">
                                                 <div className="flex justify-end gap-2 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                                                     <button
-                                                        onClick={() => handleToggleAdmin(user._id, user.isAdmin)}
+                                                        onClick={() => handleToggleAdmin(user._id, user.role)}
                                                         className="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 hover:bg-purple-600 hover:text-white transition-all shadow-sm"
-                                                        title={user.isAdmin ? "Remove Admin" : "Make Admin"}
+                                                        title={user.role === 'admin' ? "Remove Admin" : "Make Admin"}
                                                     >
                                                         <FiShield size={18} />
                                                     </button>

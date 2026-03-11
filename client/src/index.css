@@ -79,6 +79,22 @@
         @apply w-full px-4 py-3.5 border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800/50 text-gray-900 dark:text-white focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all backdrop-blur-sm placeholder:text-gray-400 dark:placeholder:text-gray-500;
     }
 
+    .input-wrapper {
+        @apply relative flex items-center;
+    }
+
+    .input-wrapper svg {
+        @apply absolute left-4 text-gray-400 z-10 transition-colors;
+    }
+
+    .input-wrapper:focus-within svg {
+        @apply text-blue-600 dark:text-blue-400;
+    }
+
+    .input-wrapper .form-input {
+        @apply pl-12;
+    }
+
     .form-textarea {
         @apply resize-y min-h-[120px];
     }

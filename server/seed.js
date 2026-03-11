@@ -323,13 +323,15 @@ const users = [
         name: "Admin User",
         email: "admin@mobileshop.com",
         password: "admin123",
-        isAdmin: true
+        isAdmin: true,
+        role: "admin"
     },
     {
         name: "John Doe",
         email: "john@example.com",
         password: "password123",
-        isAdmin: false
+        isAdmin: false,
+        role: "user"
     }
 ];
 

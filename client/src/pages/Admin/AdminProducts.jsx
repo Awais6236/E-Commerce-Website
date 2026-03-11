@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FiPackage, FiPlus, FiEdit2, FiTrash2, FiSearch } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import api from '../../utils/api';
@@ -10,6 +10,8 @@ const AdminProducts = () => {
     const [showModal, setShowModal] = useState(false);
     const [editingProduct, setEditingProduct] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [uploadingImage, setUploadingImage] = useState(false);
+    const [uploadingGalleryIdx, setUploadingGalleryIdx] = useState(null);
     const [formData, setFormData] = useState({
         name: '',
         description: '',
@@ -72,6 +74,39 @@ const AdminProducts = () => {
             ...prev,
             images: updatedImages
         }));
+    };
+    const uploadFileHandler = async (e, isMain = true, index = null) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const bodyFormData = new FormData();
+        bodyFormData.append('image', file);
+        
+        try {
+            if (isMain) setUploadingImage(true);
+            else setUploadingGalleryIdx(index);
+
+            const { data } = await api.post('/upload', bodyFormData, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+            });
+
+            if (data.success) {
+                if (isMain) {
+                    setFormData(prev => ({
+                        ...prev,
+                        image: data.image
+                    }));
+                } else {
+                    handleImageChange(index, data.image);
+                }
+                toast.success('Image uploaded successfully');
+            }
+        } catch (error) {
+            toast.error(error.response?.data?.message || 'Failed to upload image');
+        } finally {
+            if (isMain) setUploadingImage(false);
+            else setUploadingGalleryIdx(null);
+        }
     };
 
     const handleSubmit = async (e) => {
@@ -316,8 +351,19 @@ const AdminProducts = () => {
                                         </select>
                                     </div>
                                     <div className="form-group">
-                                        <label className="form-label">Main Image URL</label>
-                                        <input type="url" name="image" value={formData.image} onChange={handleInputChange} className="form-input" placeholder="Main thumbnail image URL" required />
+                                        <label className="form-label">Main Image</label>
+                                        <div className="flex flex-col gap-2">
+                                            <input type="text" name="image" value={formData.image} onChange={handleInputChange} className="form-input" placeholder="Main thumbnail image URL" required />
+                                            <div className="relative">
+                                                <input 
+                                                    type="file" 
+                                                    onChange={(e) => uploadFileHandler(e, true)}
+                                                    className="w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/50 dark:file:text-blue-300 transition-colors cursor-pointer"
+                                                    accept="image/*"
+                                                />
+                                                {uploadingImage && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-blue-500 font-bold animate-pulse">Uploading...</span>}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -334,19 +380,30 @@ const AdminProducts = () => {
                                     </div>
                                     <div className="grid gap-3">
                                         {formData.images.map((url, index) => (
-                                            <div key={index} className="flex gap-2">
-                                                <input
-                                                    type="url"
-                                                    value={url}
-                                                    onChange={(e) => handleImageChange(index, e.target.value)}
-                                                    className="form-input"
-                                                    placeholder={`Image URL ${index + 1}`}
-                                                />
+                                            <div key={index} className="flex gap-2 items-start">
+                                                <div className="flex flex-col gap-2 flex-1">
+                                                    <input
+                                                        type="text"
+                                                        value={url}
+                                                        onChange={(e) => handleImageChange(index, e.target.value)}
+                                                        className="form-input"
+                                                        placeholder={`Image URL ${index + 1}`}
+                                                    />
+                                                    <div className="relative">
+                                                        <input 
+                                                            type="file" 
+                                                            onChange={(e) => uploadFileHandler(e, false, index)}
+                                                            className="w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/50 dark:file:text-blue-300 transition-colors cursor-pointer"
+                                                            accept="image/*"
+                                                        />
+                                                        {uploadingGalleryIdx === index && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-blue-500 font-bold animate-pulse">Uploading...</span>}
+                                                    </div>
+                                                </div>
                                                 {formData.images.length > 1 && (
                                                     <button
                                                         type="button"
                                                         onClick={() => removeImageField(index)}
-                                                        className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition-colors"
+                                                        className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition-colors mt-1"
                                                     >
                                                         <FiTrash2 size={18} />
                                                     </button>

@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { FiUser, FiMail, FiLock } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
 
@@ -52,40 +53,52 @@ const Login = () => {
                         {!isLogin && (
                             <div className="form-group">
                                 <label className="form-label">Full Name</label>
-                                <input
-                                    type="text"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    className="form-input"
-                                    required
-                                />
+                                <div className="input-wrapper">
+                                    <FiUser />
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        className="form-input"
+                                        placeholder="Enter your full name"
+                                        required
+                                    />
+                                </div>
                             </div>
                         )}
 
                         <div className="form-group">
                             <label className="form-label">Email Address</label>
-                            <input
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                className="form-input"
-                                required
-                            />
+                            <div className="input-wrapper">
+                                <FiMail />
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    className="form-input"
+                                    placeholder="Enter your email"
+                                    required
+                                />
+                            </div>
                         </div>
 
                         <div className="form-group">
                             <label className="form-label">Password</label>
-                            <input
-                                type="password"
-                                name="password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                className="form-input"
-                                minLength={6}
-                                required
-                            />
+                            <div className="input-wrapper">
+                                <FiLock />
+                                <input
+                                    type="password"
+                                    name="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    className="form-input"
+                                    placeholder="••••••••"
+                                    minLength={6}
+                                    required
+                                />
+                            </div>
                         </div>
 
                         <button type="submit" className="btn btn-primary btn-block">

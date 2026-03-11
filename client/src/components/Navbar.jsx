@@ -143,7 +143,9 @@ const Navbar = () => {
                                                 )}
                                             </div>
                                             <p className="text-base font-black text-gray-900 dark:text-white truncate w-full text-center">{user.user?.name}</p>
-                                            <p className="text-[10px] font-bold text-gray-500 truncate lowercase tracking-widest leading-relaxed mt-1 w-full text-center">{user.user?.email}</p>
+                                            <p className="text-[10px] font-bold text-gray-500 truncate lowercase tracking-widest leading-relaxed mt-1 w-full text-center">
+                                                {user.user?.email} • <span className="uppercase text-blue-600 dark:text-blue-400">{user.user?.role || (user.user?.isAdmin ? 'admin' : 'user')}</span>
+                                            </p>
                                         </div>
                                         <Link
                                             to="/profile"

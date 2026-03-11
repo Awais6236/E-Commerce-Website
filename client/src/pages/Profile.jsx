@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect, useRef } from 'react';
-import { FiUser, FiMail, FiPhone, FiMapPin, FiEdit2, FiSave, FiX, FiCamera } from 'react-icons/fi';
+import { FiUser, FiMail, FiPhone, FiMapPin, FiEdit2, FiSave, FiX, FiCamera, FiLock } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
@@ -93,6 +93,7 @@ const Profile = () => {
             if (response.data.success) {
                 login({ ...user, user: response.data.user });
                 setProfileData(response.data.user);
+                setFormData(prev => ({ ...prev, password: '' })); // Clear password field
                 toast.success('Profile updated successfully!');
                 setIsEditing(false);
             }
@@ -193,6 +194,7 @@ const Profile = () => {
                                             onChange={handleInputChange}
                                             disabled={!isEditing}
                                             className="form-input"
+                                            placeholder="Enter your full name"
                                             required
                                         />
                                     </div>
@@ -206,8 +208,9 @@ const Profile = () => {
                                             name="email"
                                             value={formData.email}
                                             onChange={handleInputChange}
-                                            disabled={true}
+                                            disabled={!isEditing}
                                             className="form-input"
+                                            placeholder="example@email.com"
                                         />
                                     </div>
                                 </div>
@@ -222,19 +225,24 @@ const Profile = () => {
                                             onChange={handleInputChange}
                                             disabled={!isEditing}
                                             className="form-input"
+                                            placeholder="+92 300 1234567"
                                         />
                                     </div>
                                 </div>
                                 {isEditing && (
                                     <div className="form-group">
                                         <label className="form-label">New Password (leave blank to keep current)</label>
-                                        <input
-                                            type="password"
-                                            name="password"
-                                            value={formData.password}
-                                            onChange={handleInputChange}
-                                            className="form-input"
-                                        />
+                                        <div className="input-wrapper">
+                                            <FiLock />
+                                            <input
+                                                type="password"
+                                                name="password"
+                                                value={formData.password}
+                                                onChange={handleInputChange}
+                                                className="form-input"
+                                                placeholder="••••••••"
+                                            />
+                                        </div>
                                     </div>
                                 )}
                             </div>

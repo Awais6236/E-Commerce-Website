@@ -33,6 +33,7 @@ router.post('/register', async (req, res) => {
                     name: user.name,
                     email: user.email,
                     isAdmin: user.isAdmin,
+                    role: user.role,
                     avatar: user.avatar
                 },
                 token: generateToken(user._id)
@@ -61,6 +62,7 @@ router.post('/login', async (req, res) => {
                     name: user.name,
                     email: user.email,
                     isAdmin: user.isAdmin,
+                    role: user.role,
                     avatar: user.avatar
                 },
                 token: generateToken(user._id)
@@ -139,6 +141,7 @@ router.put('/profile', protect, async (req, res) => {
                     name: updatedUser.name,
                     email: updatedUser.email,
                     isAdmin: updatedUser.isAdmin,
+                    role: updatedUser.role,
                     phone: updatedUser.phone,
                     address: updatedUser.address,
                     avatar: updatedUser.avatar
@@ -187,9 +190,10 @@ router.put('/:id/role', protect, admin, async (req, res) => {
     try {
         const user = await User.findById(req.params.id);
         if (user) {
-            user.isAdmin = req.body.isAdmin;
+            user.role = req.body.role || user.role;
+            user.isAdmin = user.role === 'admin';
             await user.save();
-            res.json({ success: true, message: 'User role updated' });
+            res.json({ success: true, message: 'User role updated', role: user.role });
         } else {
             res.status(404).json({ success: false, message: 'User not found' });
         }
